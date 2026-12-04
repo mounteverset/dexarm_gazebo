@@ -99,8 +99,8 @@ def generate_launch_description():
         package='ros_gz_bridge',
         executable='parameter_bridge',
         arguments=[
-            # Clock (IGN -> ROS2)
-            {'/clock@rosgraph_msgs/msg/Clock[ignition.msgs.Clock'},
+            # Clock (GZ -> ROS2)
+            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
             # Joint states (IGN -> ROS2)
             # {'/world/empty/model/dexarm_model/joint_state@sensor_msgs/msg/JointState[ignition.msgs.Model'},
             ],
@@ -143,11 +143,11 @@ def generate_launch_description():
         parameters=[{'use_sim_time': True}],
     )
 
-    srdf_path = os.path.join(get_package_share_directory("dexarm_description"), "config", "dexarm.srdf")
+    srdf_path = os.path.join(get_package_share_directory("dexarm_moveit_config"), "config", "dexarm.srdf")
     with open(srdf_path, 'r') as f:
         semantic_content = f.read()
 
-    moveit_controller_path = os.path.join(get_package_share_directory("dexarm_description"), "config", "moveit_controllers.yaml")
+    moveit_controller_path = os.path.join(get_package_share_directory("dexarm_moveit_config"), "config", "moveit_controllers.yaml")
 
     # Load the YAML file's contents
     with open(moveit_controller_path, 'r') as file:

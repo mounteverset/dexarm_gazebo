@@ -74,10 +74,10 @@ def generate_launch_description():
         package='ros_gz_bridge',
         executable='parameter_bridge',
         arguments=[
-            # Clock (IGN -> ROS2)
-            {'/clock@rosgraph_msgs/msg/Clock[ignition.msgs.Clock'},
-            # Joint states (IGN -> ROS2)
-            {'/world/empty/model/dexarm_model/joint_state@sensor_msgs/msg/JointState[ignition.msgs.Model'},],
+            # Clock (GZ -> ROS2)
+            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
+            # Joint states (GZ -> ROS2)
+            '/world/empty/model/dexarm_model/joint_state@sensor_msgs/msg/JointState[gz.msgs.Model',],
         remappings=[('/world/empty/model/dexarm_model/joint_state', 'joint_states')],
         output='screen',
         parameters=[{'use_sim_time': True}]
@@ -106,7 +106,7 @@ def generate_launch_description():
     # has spawned in Ignition because the Ignition controller plugins don't become available
     # until the model has spawned
 
-    robot_description_controller_launch = os.path.join(get_package_share_directory("dexarm_moveit_config"), "launch", "controllers.launch.py")
+    robot_description_controller_launch = os.path.join(get_package_share_directory("dexarm_description"), "launch", "controllers.launch.py")
 
     robot_controllers_cmd = TimerAction(
         period=10.0,
